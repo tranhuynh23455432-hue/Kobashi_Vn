@@ -1,8 +1,279 @@
 /* =====================================================================
-   iERA – ảnh bìa mờ dần và thanh giới thiệu (logo, mô tả, nút) ngay dưới ảnh bìa.
-   Chỉ áp dụng cho .c-page-ttl--iera và .p-iera-intro. Phần còn lại của trang giữ phong cách cũ.
-   Thanh "Tính nhanh lợi ích" (công cụ tính) dùng cùng ngôn ngữ, CSS nằm trong embed-into-page.py.
-   Nhận diện: xanh KOBASHI #005BAC · xanh băng iERA #56B9C9 · chữ #231815 / #776C66 · Be Vietnam Pro
+   iERA (vi) – giao diện tối giản, cao cấp. v2.0.0
+   Chỉ trang vi/Iera/iera.html nạp file này. Mọi selector bắt đầu bằng
+   .p-iera.ix-page (khung trang) hoặc .ix-gallery (phần Gallery ẩn), nên không rò sang trang khác.
+   Nhận diện giữ lại: xanh KOBASHI #005BAC · xanh băng iERA #56B9C9 · chữ #231815 / #776C66 ·
+   nền #F7F8F7 · dải 7 màu KOBASHI · logo iERA · "−65°C" · Be Vietnam Pro.
+   Quy tắc màu: xanh KOBASHI cho nút và con số −65°C; xanh băng cho đồ họa, viền focus, chữ trên nền navy;
+   navy chỉ dùng một lần (thẻ "Định kiến…"); không text-shadow.
+   Hai công cụ tính (giữa các dấu IERA-ROI / IERA-FREEZE) giữ CSS riêng; file này chỉ chỉnh khung ngoài.
+   ===================================================================== */
+
+.p-iera.ix-page, .ix-gallery {
+  --ix-blue: #005BAC; --ix-blue-dk: #00437F; --ix-navy: #0A2647;
+  --ix-ice: #56B9C9; --ix-ice-ink: #1A7585;
+  --ix-ink: #231815; --ix-ink2: #776C66;
+  --ix-bg: #F7F8F7; --ix-surface: #FFFFFF;
+  --ix-line: rgba(35,24,21,.10); --ix-line2: rgba(35,24,21,.18);
+  --ix-on-navy2: rgba(255,255,255,.82); --ix-on-navy3: rgba(255,255,255,.64);
+  --ix-strip: linear-gradient(90deg,#5DB443 0 14.28%,#E3262B 0 28.57%,#F5D400 0 42.85%,#5CC3DA 0 57.14%,#9A5BB5 0 71.42%,#F08A24 0 85.71%,#005BAC 0);
+  --ix-font: "Be Vietnam Pro", "Noto Sans", sans-serif;
+  --ix-fs-numeral: clamp(96px, 19vw, 232px);
+  --ix-fs-display: clamp(32px, 5.2vw, 72px);
+  --ix-fs-h2: clamp(28px, 4vw, 52px);
+  --ix-fs-statement: clamp(26px, 3.4vw, 44px);
+  --ix-fs-h3: clamp(21px, 2vw, 28px);
+  --ix-fs-lead: clamp(17px, 1.5vw, 21px);
+  --ix-fs-body: 17px;
+  --ix-r-card: 18px; --ix-r-feature: 28px;
+  --ix-shadow: 0 1px 2px rgba(35,24,21,.04), 0 12px 32px rgba(35,24,21,.06);
+  --ix-sec-y: clamp(64px, 9vw, 128px);
+  --ix-ease: cubic-bezier(.2,.7,.2,1);
+  --animate-duration: .7s;
+  --ix-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+}
+@media (max-width: 640px) { .p-iera.ix-page { --ix-fs-body: 16px; } }
+
+/* ---------- Nền tảng ---------- */
+.p-iera.ix-page { font-family: var(--ix-font); letter-spacing: 0; line-height: 1.6; color: var(--ix-ink2); background: var(--ix-bg); }
+.p-iera.ix-page ::selection { background: rgba(86,185,201,.3); }
+/* Khung 1220px cho các khối thiết kế mới; khối "−65°C" và khối so sánh giữ độ rộng cũ của theme */
+.p-iera.ix-page .l-container--wide:not(.ix-legacy *) { max-width: 1220px; }
+.p-iera.ix-page :is(h1, h2, h3, h4):not(.ix-legacy *, .c-page-ttl--iera *) { text-wrap: balance; overflow-wrap: break-word; }
+.p-iera.ix-page p:not(.ix-legacy *) { text-wrap: pretty; }
+.p-iera.ix-page :is(#iera-showcase, #iera-dl, #iera-roi-calc, #iera-freeze-calc) { scroll-margin-top: 16px; }
+.p-iera.ix-page :is(a, button, summary):focus-visible { outline: 3px solid rgba(86,185,201,.7); outline-offset: 3px; }
+.p-iera.ix-page .ix-sec { display: block; }
+
+/* Hiệu ứng xuất hiện: thay trượt 100% của animate.css bằng nhích nhẹ 14px */
+@keyframes ix-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.p-iera.ix-page :is(.animate__fadeIn, .animate__fadeInUp, .animate__fadeInLeft, .animate__fadeInRight):not(.c-page-ttl__in, .p-iera-intro__bar, .ix-legacy *),
+.ix-gallery .animate__fadeIn { animation-name: ix-rise; animation-timing-function: var(--ix-ease); }
+
+/* ---------- Ba kiểu nút ---------- */
+/* 1. Nút chính: viên thuốc xanh KOBASHI */
+.p-iera.ix-page .p-iera-showcase__cta .c-basic-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; min-width: 0; width: auto; padding: 0 26px; margin: 0;
+  border: 0; border-radius: 999px; background: var(--ix-blue); color: #fff; box-shadow: none;
+  font: 700 15px/1.2 var(--ix-font); letter-spacing: 0; text-decoration: none; white-space: nowrap;
+  transition: background-color .2s;
+}
+.p-iera.ix-page .p-iera-showcase__cta .c-basic-btn:hover { background: var(--ix-blue-dk); color: #fff; }
+
+/* 2. Nút viền */
+.ix-gallery .p-gallery-iera .c-basic-btn {
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 48px; min-width: 0; width: auto; padding: 10px 24px; margin: 0;
+  background: #fff; border: 1.5px solid var(--ix-blue); border-radius: 999px; color: var(--ix-blue);
+  font: 700 15px/1.35 var(--ix-font); letter-spacing: 0; white-space: normal; text-decoration: none;
+  transition: background-color .2s, color .2s;
+}
+.ix-gallery .p-gallery-iera .c-basic-btn:hover { background: var(--ix-blue); color: #fff; }
+
+/* 3. Liên kết chữ có mũi tên, gạch chân mọc ra khi rê chuột */
+.p-iera.ix-page .p-iera-showcase__cta-secondary,
+.p-iera.ix-page .p-iera-showcase__spec-note-link {
+  display: inline-flex; align-items: center; gap: 6px; width: auto; min-width: 0; min-height: 44px;
+  padding: 0; margin: 0; border: 0; border-radius: 0; box-shadow: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 0 1px no-repeat;
+  color: var(--ix-blue); font: 600 16px/1.3 var(--ix-font); letter-spacing: 0; text-decoration: none; text-align: left;
+  transition: background-size .25s var(--ix-ease), color .2s;
+}
+.p-iera.ix-page .p-iera-showcase__cta-secondary,
+.p-iera.ix-page .p-iera-showcase__spec-note-link { font-size: 14px; }
+.p-iera.ix-page :is(.p-iera-showcase__cta-secondary, .p-iera-showcase__spec-note-link):hover { background-size: 100% 1px; color: var(--ix-blue-dk); }
+
+/* ---------- 1. Hero + thanh giới thiệu: giữ nguyên thiết kế cũ (xem khối "HERO CŨ" cuối file) ---------- */
+/* Trả lại font, giãn chữ và chiều cao dòng mặc định của theme cho hero, để hero hiển thị đúng như trước */
+.p-iera.ix-page :is(.c-page-ttl--iera, .p-iera-intro) { font-family: var(--font-body); letter-spacing: .1em; line-height: 1.3; }
+
+/* ---------- 2. Khối "−65°C / Thế mạnh / Định kiến": giữ nguyên thiết kế cũ (ảnh nền, chữ −65℃ cỡ lớn) ---------- */
+.p-iera.ix-page .ix-legacy { font-family: var(--font-body); letter-spacing: .1em; line-height: 1.3; }
+
+/* ---------- 3. So sánh: giữ nguyên thiết kế cũ (thanh màu CASE 1–4, đủ 4 hình xếp dọc, nút xanh) ---------- */
+/* Chỉ thêm khoảng cách trên/dưới cho khối; chữ dùng lại font, giãn chữ và chiều cao dòng mặc định của theme */
+.p-iera.ix-page .ix-sec--comp { padding: var(--ix-sec-y) 0; background: var(--ix-bg); }
+
+/* ---------- 4. Lợi ích (nền trắng) ---------- */
+.p-iera.ix-page .p-iera-merit { border-top: 0; padding: var(--ix-sec-y) 0; background: #fff; }
+.p-iera.ix-page .p-iera-merit-ttl { max-width: 22ch; margin: 0 0 56px; font: 700 var(--ix-fs-h2)/1.14 var(--ix-font); letter-spacing: -.018em; color: var(--ix-ink); text-align: left; }
+.p-iera.ix-page .p-iera-merit-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px 32px; align-items: start; }
+.p-iera.ix-page .p-iera-merit-wrap .p-iera-merit-topic { margin: 0; display: flex; flex-direction: column; }
+.p-iera.ix-page .p-iera-merit-img { order: -1; margin: 0 0 20px; }
+.p-iera.ix-page .p-iera-merit-img img { display: block; width: 100%; height: auto; }
+.p-iera.ix-page .p-iera-merit-txt { max-width: 60ch; margin: 0; font: 400 var(--ix-fs-body)/1.7 var(--ix-font); letter-spacing: 0; color: var(--ix-ink2); }
+.p-iera.ix-page .p-iera-merit-txt br { display: none; }
+.p-iera.ix-page .p-iera-merit-list { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 32px; align-items: stretch; margin-top: 72px; padding-top: 3px; }
+.p-iera.ix-page .p-iera-merit-list::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; border-radius: 2px; background: var(--ix-strip); }
+.p-iera.ix-page .p-iera-merit-item { width: auto; padding: 0; }
+.p-iera.ix-page .p-iera-merit-item__in {
+  display: flex; align-items: center; justify-content: flex-start; height: 100%; min-height: 72px; width: 100%;
+  padding: 20px 0; background: none; border-bottom: 1px solid var(--ix-line); text-align: left;
+  font: 600 17px/1.4 var(--ix-font); letter-spacing: 0; color: var(--ix-ink);
+}
+@media (min-width: 480px) { .p-iera.ix-page .p-iera-merit-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 768px) { .p-iera.ix-page .p-iera-merit-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 992px) { .p-iera.ix-page .p-iera-merit-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .p-iera.ix-page .p-iera-merit-ttl { margin-bottom: 32px; }
+  .p-iera.ix-page .p-iera-merit-item__in { font-size: 16px; min-height: 64px; }
+  .p-iera.ix-page .p-iera-merit-list { margin-top: 48px; }
+}
+
+/* ---------- 5. ECO Series (nền xám nhạt) ---------- */
+/* Không đặt display / opacity / visibility / transform / animation lên __spec, __stat, __spec-row: iera-showcase.js điều khiển chúng. */
+.p-iera.ix-page .p-iera-showcase { background: var(--ix-bg); border-top: 0; padding: var(--ix-sec-y) 0 32px; --showcase-ink: #776C66; --showcase-dark: #231815; --showcase-accent: #56B9C9; }
+.p-iera.ix-page .p-iera-showcase__heading { max-width: none; margin: 0 0 40px; text-align: left; }
+.p-iera.ix-page .p-iera-showcase__title { margin: 0; font: 700 var(--ix-fs-h2)/1.14 var(--ix-font); letter-spacing: -.018em; color: var(--ix-ink); }
+.p-iera.ix-page .p-iera-showcase__lead { max-width: 680px; margin: 12px 0 0; font: 400 var(--ix-fs-lead)/1.55 var(--ix-font); letter-spacing: 0; color: var(--ix-ink2); }
+.p-iera.ix-page .p-iera-showcase__tabs { gap: 8px; box-shadow: inset 0 -1px 0 var(--ix-line); }
+.p-iera.ix-page .p-iera-showcase__tab { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 12px 6px 14px; box-shadow: none; }
+.p-iera.ix-page .p-iera-showcase__tab.is-active { background: none; border-bottom-color: var(--ix-blue); }
+.p-iera.ix-page .p-iera-showcase__tab:not(.is-active):hover { transform: none; background: none; border-bottom-color: var(--ix-line2); box-shadow: none; }
+.p-iera.ix-page .p-iera-showcase__tab:focus-visible { box-shadow: none; outline: 3px solid rgba(86,185,201,.7); outline-offset: -3px; }
+.p-iera.ix-page .p-iera-showcase__tab-thumb { width: 44px; height: 44px; }
+.p-iera.ix-page .p-iera-showcase__tab-name { font: 700 17px/1.25 var(--ix-font); letter-spacing: 0; color: var(--ix-ink); }
+.p-iera.ix-page .p-iera-showcase__tab-type { font: 600 12px/1.35 var(--ix-font); letter-spacing: 0; text-transform: none; white-space: normal; color: var(--ix-ink2); }
+.p-iera.ix-page .p-iera-showcase__tab-kw { font: 700 13px/1.3 var(--ix-font); letter-spacing: 0; color: var(--ix-ice-ink); }
+.p-iera.ix-page .p-iera-showcase__tabs-note { margin: 4px 0 0; font: 400 13px/1.5 var(--ix-font); letter-spacing: 0; color: var(--ix-ink2); text-align: left; }
+.p-iera.ix-page .p-iera-showcase__nav { width: 40px; height: 40px; background: #fff; border: 1px solid var(--ix-line2); box-shadow: none; color: var(--ix-ink); }
+.p-iera.ix-page .p-iera-showcase__spec { border-radius: var(--ix-r-feature); border: 1px solid var(--ix-line); box-shadow: var(--ix-shadow); }
+.p-iera.ix-page .p-iera-showcase__photo { padding: 16px; background: #fff; align-items: center; }
+.p-iera.ix-page .p-iera-showcase__photo img { width: 100%; height: auto; max-height: none; border-radius: 12px; }
+.p-iera.ix-page .p-iera-showcase__data { padding: 28px 24px; }
+.p-iera.ix-page .p-iera-showcase__spec-name { font: 700 var(--ix-fs-h3)/1.3 var(--ix-font); letter-spacing: -.008em; color: var(--ix-ink); }
+.p-iera.ix-page .p-iera-showcase__spec-badge { font: 600 12px/1.3 var(--ix-font); letter-spacing: 0; text-transform: none; background: var(--ix-bg); color: var(--ix-ink2); }
+.p-iera.ix-page .p-iera-showcase__spec-temp { background: none; padding: 0; color: var(--ix-blue); font: 800 14px/1.3 var(--ix-font); letter-spacing: 0; }
+.p-iera.ix-page .p-iera-showcase__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin-bottom: 28px; }
+.p-iera.ix-page .p-iera-showcase__stat { display: flex; flex-direction: column; padding: 16px 0 18px; border: 0; border-top: 1px solid var(--ix-line); border-radius: 0; background: none; box-shadow: none; }
+.p-iera.ix-page .p-iera-showcase__stat-icon { width: 20px; height: 20px; color: var(--ix-ice); }
+.p-iera.ix-page .p-iera-showcase__stat-value { font: 700 clamp(20px, 1.7vw, 26px)/1.15 var(--ix-font); letter-spacing: -.01em; color: var(--ix-ink); word-break: normal; overflow-wrap: break-word; }
+.p-iera.ix-page .p-iera-showcase__stat-value small { display: block; margin-top: 2px; font: 600 13px/1.3 var(--ix-font); letter-spacing: 0; color: var(--ix-ink2); }
+.p-iera.ix-page .p-iera-showcase__stat-label { margin-top: auto; padding-top: 6px; font: 600 12px/1.4 var(--ix-font); letter-spacing: 0; text-transform: none; color: var(--ix-ink2); }
+.p-iera.ix-page .p-iera-showcase__stat-note { font: 400 12px/1.4 var(--ix-font); letter-spacing: 0; color: var(--ix-ink2); }
+.p-iera.ix-page .p-iera-showcase__stat-gauge { height: 3px; }
+.p-iera.ix-page .p-iera-showcase__stat-gauge span { background: var(--ix-ice); }
+.p-iera.ix-page .p-iera-showcase__detail-title { font: 700 12px/1.4 var(--ix-font); letter-spacing: .14em; text-transform: uppercase; color: var(--ix-ink2); }
+.p-iera.ix-page .p-iera-showcase__spec-row { padding: 12px 0; border-top-color: var(--ix-line); }
+.p-iera.ix-page .p-iera-showcase__spec-key { font: 500 14px/1.45 var(--ix-font); letter-spacing: 0; color: var(--ix-ink2); }
+.p-iera.ix-page .p-iera-showcase__spec-val { font: 600 14px/1.45 var(--ix-font); letter-spacing: 0; color: var(--ix-ink); }
+.p-iera.ix-page .p-iera-showcase__cta { flex-wrap: wrap; gap: 8px 24px; }
+.p-iera.ix-page .p-iera-showcase__cta .c-basic-btn { width: 100%; max-width: 100%; white-space: normal; text-align: center; padding-top: 8px; padding-bottom: 8px; }
+/* Điện thoại / máy tính bảng dọc: hiện đủ 4 model trong lưới thay cho thanh cuộn ngang có mũi tên */
+@media (max-width: 991px) {
+  .p-iera.ix-page .p-iera-showcase__tabs-row { display: block; }
+  .p-iera.ix-page .p-iera-showcase__nav { display: none; }
+  .p-iera.ix-page .p-iera-showcase__tabs {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    overflow: visible; scroll-snap-type: none; margin: 0; padding: 0; box-shadow: none;
+  }
+  .p-iera.ix-page .p-iera-showcase__tab,
+  .p-iera.ix-page .p-iera-showcase__tab:not(.is-active):hover {
+    flex: none; min-width: 0; min-height: 64px; align-items: center; gap: 10px; padding: 10px 12px;
+    background: #fff; border: 1px solid var(--ix-line); border-radius: 14px; box-shadow: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .p-iera.ix-page .p-iera-showcase__tab.is-active { background: rgba(0,91,172,.06); border-color: var(--ix-blue); box-shadow: inset 0 0 0 1px var(--ix-blue); }
+  .p-iera.ix-page .p-iera-showcase__tab:focus-visible { outline-offset: 2px; }
+  .p-iera.ix-page .p-iera-showcase__tab-thumb { width: 40px; height: 40px; flex: none; }
+  .p-iera.ix-page .p-iera-showcase__tab-body { min-width: 0; }
+  .p-iera.ix-page .p-iera-showcase__tab-name { font-size: 15px; white-space: nowrap; }
+  .p-iera.ix-page .p-iera-showcase__tab-type { font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .p-iera.ix-page .p-iera-showcase__tabs-note { margin-top: 10px; }
+}
+@media (min-width: 640px) and (max-width: 991px) {
+  .p-iera.ix-page .p-iera-showcase__tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .p-iera.ix-page .p-iera-showcase__tab-type { white-space: normal; overflow: visible; }
+}
+@media (max-width: 380px) {
+  .p-iera.ix-page .p-iera-showcase__tab-thumb { display: none; }
+}
+@media (min-width: 992px) {
+  .p-iera.ix-page .p-iera-showcase__spec { grid-template-columns: minmax(0, 1.1fr) minmax(360px, .9fr); }
+  .p-iera.ix-page .p-iera-showcase__photo { padding: 24px; }
+  .p-iera.ix-page .p-iera-showcase__data { padding: 40px 40px 36px; border-left: 1px solid var(--ix-line); }
+  .p-iera.ix-page .p-iera-showcase__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p-iera.ix-page .p-iera-showcase__cta .c-basic-btn { width: auto; }
+}
+
+/* Hai thẻ công cụ tính: đứng cạnh nhau khi đóng, xếp một cột khi mở một thẻ */
+.p-iera.ix-page .ix-tools { max-width: 1220px; margin: 0 auto; padding: 0 20px clamp(48px, 6vw, 80px); display: grid; gap: 16px; background: var(--ix-bg); }
+.p-iera.ix-page .p-iera-roi,
+.p-iera.ix-page .p-iera-fz { padding: 0; background: transparent; min-width: 0; }
+.p-iera.ix-page .ix-tools .l-container { max-width: none; padding-left: 0 !important; padding-right: 0 !important; }
+.p-iera.ix-page .p-iera-roi__box,
+.p-iera.ix-page .p-iera-fz__box { max-width: none; }
+.p-iera.ix-page .p-iera-roi__eyebrow,
+.p-iera.ix-page .p-iera-fz__eyebrow { color: var(--ix-ink2); }
+/* Thẻ mở công cụ tối giản: chỉ biểu tượng, tên công cụ và nút mũi tên tròn */
+.p-iera.ix-page :is(.p-iera-roi__eyebrow, .p-iera-fz__eyebrow, .p-iera-roi__sub, .p-iera-fz__sub) { display: none; }
+.p-iera.ix-page :is(.p-iera-roi__sum, .p-iera-fz__sum) {
+  grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px;
+  min-height: 72px; padding: 12px 14px 12px 14px;
+  background: #fff; border: 1px solid var(--ix-line); border-radius: 16px; box-shadow: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.p-iera.ix-page :is(.p-iera-roi__ico, .p-iera-fz__ico) { width: 44px; height: 44px; border-radius: 12px; background: var(--ix-bg); box-shadow: none; color: var(--ix-blue); }
+.p-iera.ix-page :is(.p-iera-roi__txt, .p-iera-fz__txt) { gap: 0; }
+.p-iera.ix-page :is(.p-iera-roi__ttl, .p-iera-fz__ttl) { font: 700 16.5px/1.35 var(--ix-font); letter-spacing: -.005em; color: var(--ix-ink); }
+.p-iera.ix-page :is(.p-iera-roi__state, .p-iera-fz__state) { min-height: 0; padding: 0; border: 0; background: none; }
+.p-iera.ix-page :is(.p-iera-roi__details, .p-iera-fz__details) :is(.p-iera-roi__state, .p-iera-fz__state)::before { content: none; }
+.p-iera.ix-page :is(.p-iera-roi__state, .p-iera-fz__state)::after { width: 32px; height: 32px; background-color: var(--ix-blue); }
+@media (hover: hover) {
+  .p-iera.ix-page :is(.p-iera-roi__sum, .p-iera-fz__sum):hover { border-color: rgba(0,91,172,.35); box-shadow: 0 10px 28px rgba(0,67,127,.08); }
+  .p-iera.ix-page :is(.p-iera-roi__sum, .p-iera-fz__sum):hover :is(.p-iera-roi__state, .p-iera-fz__state) { background: none; }
+  .p-iera.ix-page :is(.p-iera-roi__sum, .p-iera-fz__sum):hover :is(.p-iera-roi__state, .p-iera-fz__state)::after { background-color: var(--ix-blue-dk); }
+}
+@media (max-width: 560px) {
+  .p-iera.ix-page :is(.p-iera-roi__sum, .p-iera-fz__sum) { min-height: 64px; gap: 12px; padding: 10px 12px; }
+  .p-iera.ix-page :is(.p-iera-roi__ico, .p-iera-fz__ico) { width: 40px; height: 40px; }
+  .p-iera.ix-page :is(.p-iera-roi__ttl, .p-iera-fz__ttl) { font-size: 15.5px; }
+}
+/* Biểu tượng nút công cụ: ô bo góc nền chuyển màu kiểu biểu tượng ứng dụng (thay biểu tượng nét mảnh có sẵn) */
+.p-iera.ix-page :is(.p-iera-roi__ico, .p-iera-fz__ico) {
+  position: relative; width: 48px; height: 48px; border-radius: 14px; overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(0,0,0,.12), 0 6px 16px rgba(0,67,127,.20);
+  transition: transform .25s var(--ix-ease), box-shadow .25s var(--ix-ease);
+}
+.p-iera.ix-page :is(.p-iera-roi__ico, .p-iera-fz__ico) svg { display: none; }
+.p-iera.ix-page :is(.p-iera-roi__ico, .p-iera-fz__ico)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 52%); pointer-events: none; }
+.p-iera.ix-page .p-iera-roi__ico { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5h16' opacity='.55'/%3E%3Cpath d='M4.5 15.5l4.6-4.6 3.6 3 6.8-6.9'/%3E%3Cpath d='M14.6 7h4.9v4.9'/%3E%3C/svg%3E") center / 26px no-repeat, linear-gradient(150deg, #2A8BE0 0%, #005BAC 48%, #00376B 100%); }
+.p-iera.ix-page .p-iera-fz__ico { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.00 20.50L12.00 3.50M4.64 16.25L19.36 7.75M4.64 7.75L19.36 16.25M15.85 19.24L12.00 17.60L8.15 19.24M7.65 18.95L7.15 14.80L3.80 12.29M3.80 11.71L7.15 9.20L7.65 5.05M8.15 4.76L12.00 6.40L15.85 4.76M16.35 5.05L16.85 9.20L20.20 11.71M20.20 12.29L16.85 14.80L16.35 18.95'/%3E%3C/svg%3E") center / 27px no-repeat, linear-gradient(150deg, #8FDCE8 0%, #3FA8BB 45%, #0A4F7A 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 -1px 0 rgba(0,0,0,.12), 0 6px 16px rgba(26,117,133,.24); }
+.p-iera.ix-page :is(.p-iera-roi__sum, .p-iera-fz__sum) { gap: 16px; padding: 12px 14px 12px 12px; border-radius: 18px; background: linear-gradient(180deg, #fff, #FBFCFC); transition: border-color .2s, box-shadow .25s var(--ix-ease), transform .25s var(--ix-ease); }
+@media (hover: hover) {
+  .p-iera.ix-page :is(.p-iera-roi__sum, .p-iera-fz__sum):hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(35,24,21,.04), 0 16px 34px rgba(0,67,127,.12); }
+  .p-iera.ix-page :is(.p-iera-roi__sum, .p-iera-fz__sum):hover :is(.p-iera-roi__ico, .p-iera-fz__ico) { transform: scale(1.04); }
+}
+.p-iera.ix-page :is(.p-iera-roi__sum, .p-iera-fz__sum):active { transform: translateY(0) scale(.995); }
+@media (max-width: 560px) {
+  .p-iera.ix-page :is(.p-iera-roi__ico, .p-iera-fz__ico) { width: 44px; height: 44px; border-radius: 13px; background-size: 24px, auto; }
+}
+@media (min-width: 768px) {
+  @supports selector(:has(*)) {
+    .p-iera.ix-page .ix-tools:not(:has(details[open])) { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .p-iera.ix-page .ix-tools:not(:has(details[open])) :is(.l-container, .p-iera-roi__box, .p-iera-fz__box, details, summary) { height: 100%; }
+  }
+}
+
+/* ---------- 6. Catalogue: giữ nguyên thiết kế cũ (dải xanh băng, hai nút trắng) (.ix-legacy) ---------- */
+
+/* ---------- 7+8. Trình diễn Osaka, dải logo đối tác, nút "Liên hệ tại đây": giữ nguyên thiết kế cũ (.ix-legacy) ---------- */
+
+/* ---------- 9. Gallery ẩn (mở bằng "Dự án bàn giao gần đây") ---------- */
+.ix-gallery { font-family: var(--ix-font); letter-spacing: 0; }
+.ix-gallery .p-gallery-iera-item-ttl { letter-spacing: 0; color: var(--ix-ink); font: 700 21px/1.5 var(--ix-font); }
+
+/* ---------- Giảm chuyển động ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .p-iera.ix-page :not(.c-page-ttl--iera *, .p-iera-intro *, .ix-legacy *), .p-iera.ix-page :not(.c-page-ttl--iera *, .p-iera-intro *, .ix-legacy *)::before, .p-iera.ix-page :not(.c-page-ttl--iera *, .p-iera-intro *, .ix-legacy *)::after { animation: none !important; transition: none !important; }
+  .p-iera.ix-page .p-iera-showcase__stat,
+  .p-iera.ix-page .p-iera-showcase__spec-row { opacity: 1; }
+}
+
+/* =====================================================================
+   HERO CŨ: ảnh bìa mờ dần + thanh giới thiệu (logo, mô tả, nút, Facebook).
+   Giữ nguyên từ bản 1.0.0 theo yêu cầu; chỉ áp dụng cho .c-page-ttl--iera và .p-iera-intro.
    ===================================================================== */
 .c-page-ttl--iera, .p-iera-intro {
   --i-brand: #005BAC; --i-brand-dk: #00437F; --i-ice: #56B9C9; --i-ink: #231815; --i-ink2: #776C66; --i-ink3: #8C817B; --i-bg: #F7F8F7;
@@ -50,11 +321,10 @@
   .p-iera-fb:hover { background: #1462CC; border-color: #1462CC; color: #fff; }
 }
 
-@media (max-width: 1100px) {
-  .p-iera-intro__bar { grid-template-columns: auto minmax(0, 1fr); }
-  .p-iera-intro__cta { grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid var(--i-line); }
-  .p-iera-intro__cta .p-iera-fb { margin-left: auto; }
-}
+/* Hàng nút luôn nằm dưới phần mô tả (3 liên kết không vừa một hàng với logo và mô tả) */
+.p-iera-intro__bar { grid-template-columns: auto minmax(0, 1fr); }
+.p-iera-intro__cta { grid-column: 1 / -1; flex-wrap: wrap; gap: 8px 28px; padding-top: 18px; border-top: 1px solid var(--i-line); }
+.p-iera-intro__cta .p-iera-fb { margin-left: auto; }
 @media (max-width: 640px) {
   .p-iera-intro__bar { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 22px 20px; }
   .p-iera-intro__logo { width: 150px; padding: 0 0 16px; border-right: 0; border-bottom: 1px solid var(--i-line); }
