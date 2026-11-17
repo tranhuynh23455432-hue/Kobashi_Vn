@@ -56,6 +56,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 <link rel='stylesheet' id='child-style-css-css' href='../../wp-content/themes/clearline-child/style.css?ver=20261017.3' type='text/css' media='' />
 <link rel='stylesheet' id='visitor-counter-css' href='../../wp-content/themes/clearline-child/css/visitor-counter.css' type='text/css' media='all' />
+<link rel="stylesheet" id="iera-intro-css" href="../../wp-content/themes/clearline-child/css/iera-intro.css?ver=1.0.0" type="text/css" media="all" />
 <meta property="og:title" content=" iERA -65℃ | 株式会社KOBASHI"/>
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://kobashivn.com/ja/Iera/iera.html" />
@@ -77,70 +78,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <style id="merge-bridge-css" type="text/css">
 
   #iera-gallery-section{ display:none; }
-</style>
-<style id="iera-facebook-link-css" type="text/css">
-  .p-iera-about-logo {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-  }
-  .p-iera-about-logo__image {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-  .p-iera-facebook-link {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    min-width: 300px;
-    padding: 18px 30px;
-    border: 1px solid #d8d3cf;
-    border-radius: 4px;
-    color: #1877f2;
-    background: #ffffff;
-    box-shadow: 0 6px 18px rgba(119, 108, 102, .12);
-    font-family: "Be Vietnam Pro", "Noto Sans", sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.3;
-    text-decoration: none;
-    transition: opacity .2s ease, transform .2s ease;
-  }
-  .p-iera-facebook-link::before {
-    content: "f";
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    color: #fff;
-    background: #1877f2;
-    font-family: Arial, sans-serif;
-    font-size: 27px;
-    font-weight: 700;
-  }
-  .p-iera-facebook-link:hover,
-  .p-iera-facebook-link:focus {
-    border-color: #1877f2;
-    opacity: .9;
-    transform: translateY(-2px);
-  }
-  @media screen and (max-width: 991px) {
-    .p-iera-about-logo {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 18px;
-    }
-    .p-iera-facebook-link {
-      min-width: 0;
-      width: 100%;
-      padding: 14px 18px;
-      font-size: 17px;
-    }
-  }
 </style>
 
 
@@ -222,16 +159,29 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     </div>
   </div>
 
+  <section class="p-iera-intro" aria-label="iERAの紹介">
+    <div class="l-container l-container--wide">
+      <div class="p-iera-intro__bar js-inview-fadeIn">
+        <a class="p-iera-intro__logo" href="https://www.facebook.com/profile.php?id=61579217235868&amp;locale=ja_JP" target="_blank" rel="noopener noreferrer" aria-label="iERA公式Facebook（新しいタブで開きます）">
+          <img src="../../wp-content/themes/clearline-child/images/iera/img_iera_logo.svg" alt="iERA -65" width="220" height="60">
+        </a>
+        <div class="p-iera-intro__txt">
+          <p class="p-iera-intro__eyebrow"><span class="p-iera-intro__mark" aria-hidden="true"></span>KOBASHI · iERA ECO Series</p>
+          <p class="p-iera-intro__lead"><strong>−65℃ 超瞬間凍結機。</strong>KOBASHIの自社設計・施工で、食材の食感・風味・見た目の劣化を抑えて凍結します。</p>
+        </div>
+        <div class="p-iera-intro__cta">
+          <a class="p-iera-btn p-iera-btn--primary" href="#iera-showcase">機種一覧を見る<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          <a class="p-iera-link" href="#iera-freeze-calc">凍結時間・必要冷凍能力を試算<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="p-iera-fb" href="https://www.facebook.com/profile.php?id=61579217235868&amp;locale=ja_JP" target="_blank" rel="noopener noreferrer" title="iERA公式Facebook" aria-label="iERA公式Facebook（新しいタブで開きます）"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg><span>Facebook</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
 
   <section class="">
     <div class="">
       <div class="p-iera-about">
-        <div class="p-iera-about-logo l-container l-container--wide">
-          <a class="p-iera-about-logo__image js-inview-fadeIn" href="https://www.facebook.com/profile.php?id=61579217235868&amp;locale=vi_VN" target="_blank" rel="noopener noreferrer" aria-label="iERA Facebookを開く">
-            <img class="c-responsive-img" src="../../wp-content/themes/clearline-child/images/iera/img_iera_logo.svg" alt="iERA -65">
-          </a>
-          <a class="p-iera-facebook-link js-inview-fadeIn" href="https://www.facebook.com/profile.php?id=61579217235868&amp;locale=vi_VN" target="_blank" rel="noopener noreferrer">Facebook iERA</a>
-        </div>
         <div class="p-iera-about-wrap">
 			  <div class=" l-container l-container--wide">
         <div class="p-iera-about-point js-inview-fadeIn">
@@ -258,7 +208,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   </section>
 
 
-  <section class="p-iera-showcase" aria-labelledby="iera-showcase-title">
+  <section class="p-iera-showcase" id="iera-showcase" aria-labelledby="iera-showcase-title">
     <div class="l-container l-container--wide">
       <div class="p-iera-showcase__heading js-inview-fadeIn">
         <h2 class="p-iera-showcase__title" id="iera-showcase-title">ECOシリーズ – 機種一覧</h2>
