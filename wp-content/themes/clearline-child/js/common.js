@@ -27,6 +27,7 @@ $(function () {
 
   const mainSliders = [];
   const subSliders = [];
+  const constructionSliders = [];
 
   if ($.fn && typeof $.fn.slick === "function") {
     $(".js-slick-main").each(function () {
@@ -74,7 +75,12 @@ $(function () {
         $slider.hasClass("slick-initialized") ||
         $slider.children().length <= 1
       ) {
-        return;
+        return true;
+      }
+
+      const isConstructionSlider = slider.classList.contains("p-gallery-const-item-img");
+      if (isConstructionSlider && slider.getBoundingClientRect().width <= 0) {
+        return false;
       }
 
       const sliderOptions = {
@@ -84,10 +90,15 @@ $(function () {
         infinite: true,
         speed: commonReducedMotionQuery.matches ? 0 : 300
       };
+      if (isConstructionSlider) {
+        // Keep the slide itself as the sized image frame, without extra row wrappers.
+        sliderOptions.rows = 0;
+      }
       if (slider.hasAttribute("data-defer-slider")) {
         sliderOptions.lazyLoad = "ondemand";
       }
       $slider.slick(sliderOptions);
+      return true;
     }
 
     const subSliderObserver =
@@ -96,8 +107,9 @@ $(function () {
             function (entries, observer) {
               entries.forEach(function (entry) {
                 if (!entry.isIntersecting) return;
-                observer.unobserve(entry.target);
-                initSubSlider(entry.target);
+                if (initSubSlider(entry.target)) {
+                  observer.unobserve(entry.target);
+                }
               });
             },
             { rootMargin: "320px 0px", threshold: 0 }
@@ -107,6 +119,9 @@ $(function () {
     $(".js-slick-sub").each(function () {
       const $slider = $(this);
       subSliders.push($slider);
+      if (this.classList.contains("p-gallery-const-item-img")) {
+        constructionSliders.push(this);
+      }
 
       if ($slider.children().length <= 1) return;
       if (this.hasAttribute("data-defer-slider") && subSliderObserver) {
@@ -115,6 +130,56 @@ $(function () {
         initSubSlider(this);
       }
     });
+
+    if (constructionSliders.length) {
+      let layoutFrame = null;
+
+      function refreshConstructionLayout() {
+        layoutFrame = null;
+        constructionSliders.forEach(function (slider) {
+          if (slider.getBoundingClientRect().width <= 0) return;
+          const $slider = $(slider);
+          if ($slider.hasClass("slick-initialized")) {
+            $slider.slick("setPosition");
+          } else if (!subSliderObserver) {
+            initSubSlider(slider);
+          }
+        });
+      }
+
+      function queueConstructionLayout() {
+        if (layoutFrame !== null) return;
+        layoutFrame = window.requestAnimationFrame(refreshConstructionLayout);
+      }
+
+      document.addEventListener("construction-gallery:refresh", queueConstructionLayout);
+      window.addEventListener("resize", queueConstructionLayout);
+      window.addEventListener("pageshow", queueConstructionLayout);
+      constructionSliders.forEach(function (slider) {
+        slider.addEventListener("load", function (event) {
+          if (event.target.tagName === "IMG") queueConstructionLayout();
+        }, true);
+      });
+
+      if (typeof window.ResizeObserver === "function") {
+        const widths = new WeakMap();
+        const constructionResizeObserver = new ResizeObserver(function (entries) {
+          let changed = false;
+          entries.forEach(function (entry) {
+            const previous = widths.get(entry.target);
+            const width = entry.contentRect.width;
+            widths.set(entry.target, width);
+            if (width > 0 && (previous === undefined || Math.abs(width - previous) > .5)) {
+              changed = true;
+            }
+          });
+          if (changed) queueConstructionLayout();
+        });
+        constructionSliders.forEach(function (slider) {
+          constructionResizeObserver.observe(slider);
+        });
+      }
+    }
 
     addCommonMediaQueryListener(commonReducedMotionQuery, function (event) {
       const reduceMotion = event.matches;

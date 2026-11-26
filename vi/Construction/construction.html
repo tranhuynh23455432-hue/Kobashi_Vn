@@ -84,9 +84,27 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 
+<link rel="stylesheet" href="../../wp-content/themes/clearline-child/css/construction-gallery.css?ver=20261126.2">
 <style id="merge-glue-css">
   .p-gallery-const-empty{display:none;text-align:center;padding:40px 16px;color:#777;font-size:15px;}
   .p-gallery-const-cate-item{cursor:pointer;}
+  .p-gallery-const-item-read{margin:0 0 20px;color:rgba(255,255,255,.82);font-size:16px;line-height:1.85;letter-spacing:.02em;}
+  .p-gallery-const-item--detail .p-gallery-const-item-img__in{background:rgba(0,0,0,.15);}
+  .p-gallery-const-item--detail .p-gallery-const-item-img__in a{display:block;width:100%;height:100%;}
+  .p-gallery-const-item--detail .p-gallery-const-item-img__in a:focus-visible{outline:3px solid #fff;outline-offset:-5px;}
+  .p-gallery-const-item--detail .p-gallery-const-item-img__in img{object-fit:contain;}
+  .p-gallery-const-item--detail .p-gallery-const-item-img:not(.slick-initialized)>.p-gallery-const-item-img__in:not(:first-child){display:none;}
+  .p-gallery-const-item-photo-note{margin:0 0 20px;color:rgba(255,255,255,.7);font-size:14px;line-height:1.6;letter-spacing:.02em;}
+  .p-gallery-const-item--detail .p-gallery-const-item-topic-content__name{min-width:0;overflow-wrap:anywhere;}
+  .p-gallery-const-item--document .p-gallery-const-item-img__in{background:#fff;}
+  #gallery-contents[hidden]{display:none!important;}
+  .p-gallery-toggle{position:absolute;inset:0;z-index:6;width:100%;height:100%;padding:0;border:0;background:transparent;color:#fff;cursor:pointer;font-family:inherit;}
+  .p-gallery-toggle:focus-visible{outline:3px solid #fff;outline-offset:-8px;}
+  .p-gallery-toggle__hint{position:absolute;left:50%;bottom:20px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;transform:translateX(-50%);border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(0,0,0,.32);font-size:14px;font-weight:500;line-height:1.5;letter-spacing:normal;white-space:nowrap;}
+  .p-gallery-toggle__hint svg{width:16px;height:16px;flex:none;transition:transform .2s;}
+  .p-gallery-toggle[aria-expanded="true"] svg{transform:rotate(180deg);}
+  @media(prefers-reduced-motion:reduce){.p-gallery-toggle__hint svg{transition:none;}}
+
 </style>
 </head>
 
@@ -189,7 +207,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
             <p class="p-const-menu-content-ttl__en">ELECTRICAL CONSTRUCTION</p>
           </div>
 
-          <a href="https://kobashidenko.com/construction_works/construction_cate/electrical/" data-target-cate="electrical" class="c-basic-btn c-basic-btn--w js-inview-fadeIn"><span class="c-basic-btn__in c-basic-btn__in--w">GALLERY</span></a>
+          <a href="https://kobashidenko.com/construction_works/construction_cate/electrical/" data-target-cate="electrical" aria-controls="gallery-contents" aria-expanded="false" class="c-basic-btn c-basic-btn--w js-inview-fadeIn"><span class="c-basic-btn__in c-basic-btn__in--w">GALLERY</span></a>
         </div>
       </div>
 
@@ -200,7 +218,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
             <h2 class="p-const-menu-content-ttl__jp"><span class="p-const-menu-content-ttl__jp__red">T</span>hi công điều hòa</h2>
             <p class="p-const-menu-content-ttl__en">AIR CONDITIONING EQUIPMENT</p>
           </div>
-          <a href="https://kobashidenko.com/construction_works/construction_cate/air-conditioning/" data-target-cate="air-conditioning" class="c-basic-btn c-basic-btn--w js-inview-fadeIn"><span class="c-basic-btn__in c-basic-btn__in--w">GALLERY</span></a>
+          <a href="https://kobashidenko.com/construction_works/construction_cate/air-conditioning/" data-target-cate="air-conditioning" aria-controls="gallery-contents" aria-expanded="false" class="c-basic-btn c-basic-btn--w js-inview-fadeIn"><span class="c-basic-btn__in c-basic-btn__in--w">GALLERY</span></a>
         </div>
       </div>
 
@@ -211,7 +229,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
             <h2 class="p-const-menu-content-ttl__jp"><span class="p-const-menu-content-ttl__jp__red">T</span>hi công nội thất</h2>
             <p class="p-const-menu-content-ttl__en">INTERIOR CONSTRUCTION</p>
           </div>
-          <a href="https://kobashidenko.com/construction_works/construction_cate/interior/" data-target-cate="interior" class="c-basic-btn c-basic-btn--w js-inview-fadeIn"><span class="c-basic-btn__in c-basic-btn__in--w">GALLERY</span></a>
+          <a href="https://kobashidenko.com/construction_works/construction_cate/interior/" data-target-cate="interior" aria-controls="gallery-contents" aria-expanded="false" class="c-basic-btn c-basic-btn--w js-inview-fadeIn"><span class="c-basic-btn__in c-basic-btn__in--w">GALLERY</span></a>
         </div>
       </div>
 
@@ -237,9 +255,12 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       <div class="c-page-ttl__en"><span class="c-page-ttl__en__red">G</span>ALLERY</div>
       <h1 class="c-page-ttl__jp">Thư viện</h1>
     </div>
+    <button type="button" class="p-gallery-toggle" aria-controls="gallery-contents" aria-expanded="false" data-closed-label="Bấm để xem ảnh công trình" data-open-label="Thu gọn thư viện ảnh">
+      <span class="p-gallery-toggle__hint"><span class="p-gallery-toggle__text">Bấm để xem ảnh công trình</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></span>
+    </button>
   </div>
 
-  <section id="gallery-contents" class="">
+  <section id="gallery-contents" class="" hidden>
     <div class="p-gallery-const">
       <div class="l-container l-container--wide">
 
@@ -256,7 +277,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
             <a class="p-gallery-const-cate-item__in" href="https://kobashidenko.com/construction_works/construction_cate/interior/#gallery-contents">Thi công nội thất</a>
           </li>
           <li class="p-gallery-const-cate-item" data-cate="air-conditioning">
-            <a class="p-gallery-const-cate-item__in" href="https://kobashidenko.com/construction_works/construction_cate/air-conditioning/#gallery-contents">Thi công điều hòa không khí</a>
+            <a class="p-gallery-const-cate-item__in" href="https://kobashidenko.com/construction_works/construction_cate/air-conditioning/#gallery-contents">Điều hòa &amp; thiết bị lạnh</a>
           </li>
         </ul>
 
@@ -467,6 +488,158 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
           </article>
 
 
+
+          <article class="p-gallery-const-item p-gallery-const-item--detail js-inview-fadeIn" data-cate="electrical" data-gallery-group="industrial" hidden>
+            <h2 class="p-gallery-const-item-ttl">Thi công điện công nghiệp</h2>
+            <p class="p-gallery-const-item-read">Hình ảnh triển khai cáp điện trên kết cấu thép và hệ thống máng cáp trong khu vực thiết bị công nghiệp. Album kết hợp góc nhìn tổng thể với các thao tác tại hiện trường.</p>
+            <div class="p-gallery-const-item-img js-slick-sub" data-defer-slider>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/industrial-structure.webp" target="_blank" rel="noopener noreferrer"><img src="../../wp-content/uploads/2026/11/construction-details/industrial-structure.webp" class="c-responsive-img" width="1600" height="1200" loading="lazy" decoding="async" alt="Kết cấu nhà máy và hệ thống tuyến cáp điện"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/industrial-cable-route.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/industrial-cable-route.webp" class="c-responsive-img" width="1200" height="1600" loading="lazy" decoding="async" alt="Tuyến máng cáp trên kết cấu thép công nghiệp"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/industrial-equipment-area.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/industrial-equipment-area.webp" class="c-responsive-img" width="1600" height="1200" loading="lazy" decoding="async" alt="Khu vực thiết bị và tuyến máng cáp tại hiện trường"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/industrial-cable-installation.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/industrial-cable-installation.webp" class="c-responsive-img" width="1200" height="1600" loading="lazy" decoding="async" alt="Chuẩn bị tang cáp và triển khai cáp điện"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/industrial-wiring-work.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/industrial-wiring-work.webp" class="c-responsive-img" width="1600" height="1200" loading="lazy" decoding="async" alt="Thao tác thi công dây dẫn trên kết cấu thép"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/industrial-cable-tray-work.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/industrial-cable-tray-work.webp" class="c-responsive-img" width="1200" height="1600" loading="lazy" decoding="async" alt="Sắp xếp cáp điện trên máng cáp"></a></div>
+            </div>
+            <p class="p-gallery-const-item-photo-note">Bấm vào ảnh để xem kích thước lớn.</p>
+            <div class="p-gallery-const-item-topic">
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Hạng mục</p>
+                <p class="p-gallery-const-item-topic-content__name">Hệ thống điện công nghiệp</p>
+              </div>
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Nội dung</p>
+                <p class="p-gallery-const-item-topic-content__name">Triển khai tuyến cáp, sắp xếp dây dẫn và thi công trên máng cáp</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-gallery-const-item p-gallery-const-item--detail js-inview-fadeIn" data-cate="electrical" data-gallery-group="panels">
+            <h2 class="p-gallery-const-item-ttl">Lắp đặt tủ điện và đấu nối</h2>
+            <p class="p-gallery-const-item-read">Các hình ảnh ghi lại công việc tại tủ điện, từ lắp đặt thiết bị đến đấu nối dây dẫn và các hàng cầu đấu. Có cả góc nhìn bên ngoài thiết bị và chi tiết bên trong tủ.</p>
+            <div class="p-gallery-const-item-img js-slick-sub" data-defer-slider>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/outdoor-panel-installation.webp" target="_blank" rel="noopener noreferrer"><img src="../../wp-content/uploads/2026/11/construction-details/outdoor-panel-installation.webp" class="c-responsive-img" width="1600" height="1200" loading="lazy" decoding="async" alt="Lắp đặt thiết bị trong tủ điện ngoài trời"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/electrical-panel-connections.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/electrical-panel-connections.webp" class="c-responsive-img" width="1200" height="1600" loading="lazy" decoding="async" alt="Đấu nối dây dẫn và thiết bị bên trong tủ điện"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/control-panel-terminal-wiring.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/control-panel-terminal-wiring.webp" class="c-responsive-img" width="1200" height="1600" loading="lazy" decoding="async" alt="Đấu nối các hàng cầu đấu trong tủ điều khiển"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/distribution-equipment-installation.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/distribution-equipment-installation.webp" class="c-responsive-img" width="1280" height="1600" loading="lazy" decoding="async" alt="Thiết bị phân phối điện trong quá trình lắp đặt"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/distribution-panel-equipment.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/distribution-panel-equipment.webp" class="c-responsive-img" width="1600" height="1200" loading="lazy" decoding="async" alt="Tủ điện và thiết bị phân phối tại hiện trường"></a></div>
+            </div>
+            <p class="p-gallery-const-item-photo-note">Bấm vào ảnh để xem kích thước lớn.</p>
+            <div class="p-gallery-const-item-topic">
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Hạng mục</p>
+                <p class="p-gallery-const-item-topic-content__name">Tủ điện và thiết bị phân phối điện</p>
+              </div>
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Nội dung</p>
+                <p class="p-gallery-const-item-topic-content__name">Lắp đặt thiết bị, đấu nối dây dẫn và hoàn thiện các điểm kết nối</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-gallery-const-item p-gallery-const-item--detail js-inview-fadeIn" data-cate="electrical" data-gallery-group="routes">
+            <h2 class="p-gallery-const-item-ttl">Thi công đường ống và máng cáp</h2>
+            <p class="p-gallery-const-item-read">Tuyến ống điện, máng cáp và hộp nối là những phần hạ tầng kết nối các thiết bị trong công trình. Bộ ảnh thể hiện cách bố trí tuyến trên mái, dưới trần và trong khu vực kỹ thuật.</p>
+            <div class="p-gallery-const-item-img js-slick-sub" data-defer-slider>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/outdoor-electrical-conduits.webp" target="_blank" rel="noopener noreferrer"><img src="../../wp-content/uploads/2026/11/construction-details/outdoor-electrical-conduits.webp" class="c-responsive-img" width="1200" height="1600" loading="lazy" decoding="async" alt="Tuyến ống điện ngoài trời dẫn đến tủ thiết bị"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/overhead-cable-trays.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/overhead-cable-trays.webp" class="c-responsive-img" width="1600" height="1200" loading="lazy" decoding="async" alt="Máng cáp và dây dẫn bố trí dưới kết cấu trần"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/conduit-installation-work.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/conduit-installation-work.webp" class="c-responsive-img" width="1600" height="1200" loading="lazy" decoding="async" alt="Thi công đường ống điện dưới trần công trình"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/conduit-route-in-building.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/conduit-route-in-building.webp" class="c-responsive-img" width="1600" height="1200" loading="lazy" decoding="async" alt="Tuyến ống điện đi dưới trần khu vực bãi đỗ xe"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/junction-box-installation.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/junction-box-installation.webp" class="c-responsive-img" width="1200" height="1600" loading="lazy" decoding="async" alt="Lắp đặt hộp nối và tuyến ống điện"></a></div>
+            </div>
+            <p class="p-gallery-const-item-photo-note">Bấm vào ảnh để xem kích thước lớn.</p>
+            <div class="p-gallery-const-item-topic">
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Hạng mục</p>
+                <p class="p-gallery-const-item-topic-content__name">Hạ tầng đường dây điện</p>
+              </div>
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Nội dung</p>
+                <p class="p-gallery-const-item-topic-content__name">Lắp đặt đường ống, máng cáp và hộp nối</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-gallery-const-item p-gallery-const-item--detail js-inview-fadeIn" data-cate="air-conditioning" data-gallery-group="refrigeration">
+            <h2 class="p-gallery-const-item-ttl">Thiết bị lạnh iERA – công việc kỹ thuật</h2>
+            <p class="p-gallery-const-item-read">Góc nhìn về công việc kỹ thuật trên hệ thống iERA: thao tác với bộ điều khiển, quan sát cụm thiết bị lạnh và kiểm tra các bộ phận bên trong máy.</p>
+            <div class="p-gallery-const-item-img js-slick-sub" data-defer-slider>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/iera-refrigeration-equipment.webp" target="_blank" rel="noopener noreferrer"><img src="../../wp-content/uploads/2026/11/construction-details/iera-refrigeration-equipment.webp" class="c-responsive-img" width="1280" height="1600" loading="lazy" decoding="async" alt="Đội ngũ kỹ thuật làm việc tại cụm thiết bị lạnh iERA"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/iera-controller-inspection.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/iera-controller-inspection.webp" class="c-responsive-img" width="1280" height="1600" loading="lazy" decoding="async" alt="Kiểm tra bộ điều khiển thiết bị iERA bằng máy tính"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/iera-equipment-inspection.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/iera-equipment-inspection.webp" class="c-responsive-img" width="1280" height="1600" loading="lazy" decoding="async" alt="Kiểm tra các bộ phận bên trong cụm thiết bị lạnh iERA"></a></div>
+            </div>
+            <p class="p-gallery-const-item-photo-note">Bấm vào ảnh để xem kích thước lớn.</p>
+            <div class="p-gallery-const-item-topic">
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Thiết bị</p>
+                <p class="p-gallery-const-item-topic-content__name">Hệ thống cấp đông iERA</p>
+              </div>
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Nội dung</p>
+                <p class="p-gallery-const-item-topic-content__name">Kiểm tra bộ điều khiển và các cụm thiết bị lạnh</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-gallery-const-item p-gallery-const-item--detail js-inview-fadeIn" data-cate="interior" data-gallery-group="lighting">
+            <h2 class="p-gallery-const-item-ttl">Chiếu sáng và không gian nội thất</h2>
+            <p class="p-gallery-const-item-read">Các góc nhìn về chiếu sáng trong không gian sử dụng: đèn âm trần, đèn rọi ở khu vực nội thất và hệ thống chiếu sáng tại lối vào công trình.</p>
+            <div class="p-gallery-const-item-img js-slick-sub" data-defer-slider>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/interior-ceiling-lighting.webp" target="_blank" rel="noopener noreferrer"><img src="../../wp-content/uploads/2026/11/construction-details/interior-ceiling-lighting.webp" class="c-responsive-img" width="1600" height="1200" loading="lazy" decoding="async" alt="Hệ thống đèn âm trần và đèn rọi trong không gian nội thất"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/entrance-lighting.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/entrance-lighting.webp" class="c-responsive-img" width="1600" height="828" loading="lazy" decoding="async" alt="Chiếu sáng khu vực lối vào và cảnh quan phía trước công trình"></a></div>
+            </div>
+            <p class="p-gallery-const-item-photo-note">Bấm vào ảnh để xem kích thước lớn.</p>
+            <div class="p-gallery-const-item-topic">
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Hạng mục</p>
+                <p class="p-gallery-const-item-topic-content__name">Chiếu sáng trong và ngoài nhà</p>
+              </div>
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Chi tiết</p>
+                <p class="p-gallery-const-item-topic-content__name">Đèn âm trần, đèn rọi và chiếu sáng lối vào</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-gallery-const-item p-gallery-const-item--detail p-gallery-const-item--document js-inview-fadeIn" data-cate="electrical" data-gallery-group="drawings" hidden>
+            <h2 class="p-gallery-const-item-ttl">Bản vẽ bố trí thiết bị</h2>
+            <p class="p-gallery-const-item-read">Sơ đồ tổng thể giúp quan sát vị trí các cụm thiết bị và những tuyến kết nối trong khu vực bố trí. Các bản vẽ được hiển thị nguyên hình để thuận tiện theo dõi chi tiết.</p>
+            <div class="p-gallery-const-item-img js-slick-sub" data-defer-slider>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/equipment-layout-overview.webp" target="_blank" rel="noopener noreferrer"><img src="../../wp-content/uploads/2026/11/construction-details/equipment-layout-overview-preview.webp" class="c-responsive-img" width="1400" height="750" loading="lazy" decoding="async" alt="Sơ đồ tổng thể bố trí thiết bị và các tuyến kết nối"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/equipment-layout-and-routes.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/equipment-layout-and-routes-preview.webp" class="c-responsive-img" width="1400" height="703" loading="lazy" decoding="async" alt="Bản vẽ bố trí thiết bị, tuyến kết nối và kết cấu trong khu vực công nghiệp"></a></div>
+            </div>
+            <p class="p-gallery-const-item-photo-note">Bấm vào ảnh để xem đầy đủ bản vẽ hoặc đọc nội dung bằng khen.</p>
+            <div class="p-gallery-const-item-topic">
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Loại tư liệu</p>
+                <p class="p-gallery-const-item-topic-content__name">Sơ đồ bố trí thiết bị</p>
+              </div>
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Nội dung</p>
+                <p class="p-gallery-const-item-topic-content__name">Mặt bằng tổng thể, vị trí thiết bị và các tuyến kết nối</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-gallery-const-item p-gallery-const-item--detail p-gallery-const-item--document js-inview-fadeIn" data-cate="recognition" data-gallery-group="recognition">
+            <h2 class="p-gallery-const-item-ttl">Ghi nhận về an toàn và chất lượng</h2>
+            <p class="p-gallery-const-item-read">Các bằng khen ghi nhận những đóng góp về an toàn lao động và chất lượng thi công của KOBASHI và nhân sự được tuyên dương.</p>
+            <div class="p-gallery-const-item-img js-slick-sub" data-defer-slider>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/safety-recognition.webp" target="_blank" rel="noopener noreferrer"><img src="../../wp-content/uploads/2026/11/construction-details/safety-recognition-preview.webp" class="c-responsive-img" width="1400" height="933" loading="lazy" decoding="async" alt="Bằng khen về an toàn trao cho Công ty KOBASHI"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/quality-recognition.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/quality-recognition-preview.webp" class="c-responsive-img" width="1400" height="933" loading="lazy" decoding="async" alt="Bằng khen chất lượng dành cho nhân sự KOBASHI"></a></div>
+            </div>
+            <p class="p-gallery-const-item-photo-note">Bấm vào ảnh để xem đầy đủ bản vẽ hoặc đọc nội dung bằng khen.</p>
+            <div class="p-gallery-const-item-topic">
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Nội dung</p>
+                <p class="p-gallery-const-item-topic-content__name">An toàn lao động và quản lý chất lượng</p>
+              </div>
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Đơn vị trao</p>
+                <p class="p-gallery-const-item-topic-content__name">西日本装建工業株式会社 / 高松建設株式会社</p>
+              </div>
+            </div>
+          </article>
+
         </div>
 
 
@@ -570,7 +743,7 @@ TEL: (+84) 0385-050-911</div>
 
 <script type="text/javascript" src="../../wp-content/themes/clearline/js/jquery-3.7.1.min.js?ver=3.7.1" id="jquery-js"></script>
 <script type="text/javascript" src="../../wp-content/themes/clearline/js/plugin/slick/slick.min.js?ver=1.7.1" id="custom-script-2-js"></script>
-<script type="text/javascript" src="../../wp-content/themes/clearline-child/js/common.js?ver=1.10.3" id="custom-script-4-js"></script>
+<script type="text/javascript" src="../../wp-content/themes/clearline-child/js/common.js?ver=1.10.4" id="custom-script-4-js"></script>
 <script type="module" src="../../wp-content/themes/clearline-child/js/gallery-tunnel.js?ver=1.3.0"></script>
 <script type="module" src="../../wp-content/themes/clearline-child/js/spotlight-hero.js?ver=1.0.0"></script>
 
@@ -590,9 +763,30 @@ TEL: (+84) 0385-050-911</div>
     var items    = document.querySelectorAll('.p-gallery-const-item');
     var emptyMsg = document.getElementById('gallery-empty');
 
+    var galleryToggle = document.querySelector('.p-gallery-toggle');
+    var menuBtns = document.querySelectorAll('.p-const-menu-content [data-target-cate]');
+
+    function setGalleryExpanded(expanded) {
+      galleryAnchor.hidden = !expanded;
+      galleryToggle.setAttribute('aria-expanded', String(expanded));
+      galleryToggle.querySelector('.p-gallery-toggle__text').textContent =
+        galleryToggle.getAttribute(expanded ? 'data-open-label' : 'data-closed-label');
+      menuBtns.forEach(function (btn) {
+        btn.setAttribute('aria-expanded', String(expanded));
+      });
+    }
+
+    function openGallery(cate) {
+      setGalleryExpanded(true);
+      applyFilter(cate || 'all');
+      window.requestAnimationFrame(function () {
+        scrollToGallery();
+      });
+    }
+
     function scrollToGallery() {
       if (galleryAnchor && galleryAnchor.scrollIntoView) {
-        galleryAnchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        galleryAnchor.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       }
     }
 
@@ -600,7 +794,7 @@ TEL: (+84) 0385-050-911</div>
       if (!cate) cate = 'all';
       var shown = 0;
       items.forEach(function (item) {
-        var match = (cate === 'all') || (item.getAttribute('data-cate') === cate);
+        var match = !item.hidden && ((cate === 'all') || (item.getAttribute('data-cate') === cate));
         item.style.display = match ? '' : 'none';
         if (match) shown++;
       });
@@ -609,6 +803,7 @@ TEL: (+84) 0385-050-911</div>
         else tab.classList.remove('slected');
       });
       if (emptyMsg) emptyMsg.style.display = (shown === 0) ? 'block' : 'none';
+      document.dispatchEvent(new Event('construction-gallery:refresh'));
     }
 
     tabs.forEach(function (tab) {
@@ -619,16 +814,23 @@ TEL: (+84) 0385-050-911</div>
       });
     });
 
-    var menuBtns = document.querySelectorAll('.p-const-menu-content [data-target-cate]');
     menuBtns.forEach(function (btn) {
       btn.addEventListener('click', function (e) {
         e.preventDefault();
-        applyFilter(btn.getAttribute('data-target-cate'));
-        scrollToGallery();
+        openGallery(btn.getAttribute('data-target-cate'));
       });
     });
 
+    galleryToggle.addEventListener('click', function () {
+      if (galleryAnchor.hidden) openGallery('all');
+      else setGalleryExpanded(false);
+    });
+
     applyFilter('all');
+    if (window.location.hash === '#gallery-contents') openGallery('all');
+    window.addEventListener('hashchange', function () {
+      if (window.location.hash === '#gallery-contents') openGallery('all');
+    });
   });
 })();
 </script>

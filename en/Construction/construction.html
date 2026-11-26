@@ -84,9 +84,27 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 
+<link rel="stylesheet" href="../../wp-content/themes/clearline-child/css/construction-gallery.css?ver=20261126.2">
 <style id="merge-glue-css">
   .p-gallery-const-empty{display:none;text-align:center;padding:40px 16px;color:#777;font-size:15px;}
   .p-gallery-const-cate-item{cursor:pointer;}
+  .p-gallery-const-item-read{margin:0 0 20px;color:rgba(255,255,255,.82);font-size:16px;line-height:1.85;letter-spacing:.02em;}
+  .p-gallery-const-item--detail .p-gallery-const-item-img__in{background:rgba(0,0,0,.15);}
+  .p-gallery-const-item--detail .p-gallery-const-item-img__in a{display:block;width:100%;height:100%;}
+  .p-gallery-const-item--detail .p-gallery-const-item-img__in a:focus-visible{outline:3px solid #fff;outline-offset:-5px;}
+  .p-gallery-const-item--detail .p-gallery-const-item-img__in img{object-fit:contain;}
+  .p-gallery-const-item--detail .p-gallery-const-item-img:not(.slick-initialized)>.p-gallery-const-item-img__in:not(:first-child){display:none;}
+  .p-gallery-const-item-photo-note{margin:0 0 20px;color:rgba(255,255,255,.7);font-size:14px;line-height:1.6;letter-spacing:.02em;}
+  .p-gallery-const-item--detail .p-gallery-const-item-topic-content__name{min-width:0;overflow-wrap:anywhere;}
+  .p-gallery-const-item--document .p-gallery-const-item-img__in{background:#fff;}
+  #gallery-contents[hidden]{display:none!important;}
+  .p-gallery-toggle{position:absolute;inset:0;z-index:6;width:100%;height:100%;padding:0;border:0;background:transparent;color:#fff;cursor:pointer;font-family:inherit;}
+  .p-gallery-toggle:focus-visible{outline:3px solid #fff;outline-offset:-8px;}
+  .p-gallery-toggle__hint{position:absolute;left:50%;bottom:20px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;transform:translateX(-50%);border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(0,0,0,.32);font-size:14px;font-weight:500;line-height:1.5;letter-spacing:normal;white-space:nowrap;}
+  .p-gallery-toggle__hint svg{width:16px;height:16px;flex:none;transition:transform .2s;}
+  .p-gallery-toggle[aria-expanded="true"] svg{transform:rotate(180deg);}
+  @media(prefers-reduced-motion:reduce){.p-gallery-toggle__hint svg{transition:none;}}
+
 </style>
 </head>
 
@@ -189,7 +207,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
             <p class="p-const-menu-content-ttl__en">ELECTRICAL CONSTRUCTION</p>
           </div>
 
-          <a href="https://kobashidenko.com/construction_works/construction_cate/electrical/" data-target-cate="electrical" class="c-basic-btn c-basic-btn--w js-inview-fadeIn"><span class="c-basic-btn__in c-basic-btn__in--w">GALLERY</span></a>
+          <a href="https://kobashidenko.com/construction_works/construction_cate/electrical/" data-target-cate="electrical" aria-controls="gallery-contents" aria-expanded="false" class="c-basic-btn c-basic-btn--w js-inview-fadeIn"><span class="c-basic-btn__in c-basic-btn__in--w">GALLERY</span></a>
         </div>
       </div>
 
@@ -200,7 +218,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
             <h2 class="p-const-menu-content-ttl__jp"><span class="p-const-menu-content-ttl__jp__red">A</span>ir Conditioning Installation</h2>
             <p class="p-const-menu-content-ttl__en">AIR CONDITIONING EQUIPMENT</p>
           </div>
-          <a href="https://kobashidenko.com/construction_works/construction_cate/air-conditioning/" data-target-cate="air-conditioning" class="c-basic-btn c-basic-btn--w js-inview-fadeIn"><span class="c-basic-btn__in c-basic-btn__in--w">GALLERY</span></a>
+          <a href="https://kobashidenko.com/construction_works/construction_cate/air-conditioning/" data-target-cate="air-conditioning" aria-controls="gallery-contents" aria-expanded="false" class="c-basic-btn c-basic-btn--w js-inview-fadeIn"><span class="c-basic-btn__in c-basic-btn__in--w">GALLERY</span></a>
         </div>
       </div>
 
@@ -211,7 +229,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
             <h2 class="p-const-menu-content-ttl__jp"><span class="p-const-menu-content-ttl__jp__red">I</span>nterior Construction</h2>
             <p class="p-const-menu-content-ttl__en">INTERIOR CONSTRUCTION</p>
           </div>
-          <a href="https://kobashidenko.com/construction_works/construction_cate/interior/" data-target-cate="interior" class="c-basic-btn c-basic-btn--w js-inview-fadeIn"><span class="c-basic-btn__in c-basic-btn__in--w">GALLERY</span></a>
+          <a href="https://kobashidenko.com/construction_works/construction_cate/interior/" data-target-cate="interior" aria-controls="gallery-contents" aria-expanded="false" class="c-basic-btn c-basic-btn--w js-inview-fadeIn"><span class="c-basic-btn__in c-basic-btn__in--w">GALLERY</span></a>
         </div>
       </div>
 
@@ -237,9 +255,12 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       <div class="c-page-ttl__en"><span class="c-page-ttl__en__red">G</span>ALLERY</div>
       <h1 class="c-page-ttl__jp">Gallery</h1>
     </div>
+    <button type="button" class="p-gallery-toggle" aria-controls="gallery-contents" aria-expanded="false" data-closed-label="View project photos" data-open-label="Hide project photos">
+      <span class="p-gallery-toggle__hint"><span class="p-gallery-toggle__text">View project photos</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></span>
+    </button>
   </div>
 
-  <section id="gallery-contents" class="">
+  <section id="gallery-contents" class="" hidden>
     <div class="p-gallery-const">
       <div class="l-container l-container--wide">
 
@@ -256,7 +277,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
             <a class="p-gallery-const-cate-item__in" href="https://kobashidenko.com/construction_works/construction_cate/interior/#gallery-contents">Interior Construction</a>
           </li>
           <li class="p-gallery-const-cate-item" data-cate="air-conditioning">
-            <a class="p-gallery-const-cate-item__in" href="https://kobashidenko.com/construction_works/construction_cate/air-conditioning/#gallery-contents">Air Conditioning Installation</a>
+            <a class="p-gallery-const-cate-item__in" href="https://kobashidenko.com/construction_works/construction_cate/air-conditioning/#gallery-contents">HVAC &amp; refrigeration</a>
           </li>
         </ul>
 
@@ -467,6 +488,158 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
           </article>
 
 
+
+          <article class="p-gallery-const-item p-gallery-const-item--detail js-inview-fadeIn" data-cate="electrical" data-gallery-group="industrial" hidden>
+            <h2 class="p-gallery-const-item-ttl">Industrial electrical installation</h2>
+            <p class="p-gallery-const-item-read">Cable installation on steel structures and cable trays in industrial equipment areas. These photographs combine wider site views with details of the installation work.</p>
+            <div class="p-gallery-const-item-img js-slick-sub" data-defer-slider>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/industrial-structure.webp" target="_blank" rel="noopener noreferrer"><img src="../../wp-content/uploads/2026/11/construction-details/industrial-structure.webp" class="c-responsive-img" width="1600" height="1200" loading="lazy" decoding="async" alt="Industrial steel structure and electrical cable routes"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/industrial-cable-route.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/industrial-cable-route.webp" class="c-responsive-img" width="1200" height="1600" loading="lazy" decoding="async" alt="Cable tray route on an industrial steel structure"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/industrial-equipment-area.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/industrial-equipment-area.webp" class="c-responsive-img" width="1600" height="1200" loading="lazy" decoding="async" alt="Equipment area and cable tray routes on site"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/industrial-cable-installation.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/industrial-cable-installation.webp" class="c-responsive-img" width="1200" height="1600" loading="lazy" decoding="async" alt="Preparing a cable drum for electrical cable installation"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/industrial-wiring-work.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/industrial-wiring-work.webp" class="c-responsive-img" width="1600" height="1200" loading="lazy" decoding="async" alt="Electrical wiring work on a steel structure"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/industrial-cable-tray-work.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/industrial-cable-tray-work.webp" class="c-responsive-img" width="1200" height="1600" loading="lazy" decoding="async" alt="Arranging electrical cables on a cable tray"></a></div>
+            </div>
+            <p class="p-gallery-const-item-photo-note">Select a photograph to view it at full size.</p>
+            <div class="p-gallery-const-item-topic">
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Scope</p>
+                <p class="p-gallery-const-item-topic-content__name">Industrial electrical systems</p>
+              </div>
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Work shown</p>
+                <p class="p-gallery-const-item-topic-content__name">Cable routing, cable arrangement and installation on cable trays</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-gallery-const-item p-gallery-const-item--detail js-inview-fadeIn" data-cate="electrical" data-gallery-group="panels">
+            <h2 class="p-gallery-const-item-ttl">Electrical panels and connections</h2>
+            <p class="p-gallery-const-item-read">Work at electrical panels, from equipment installation to wiring and terminal connections. The photographs show both the equipment exterior and details inside the panels.</p>
+            <div class="p-gallery-const-item-img js-slick-sub" data-defer-slider>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/outdoor-panel-installation.webp" target="_blank" rel="noopener noreferrer"><img src="../../wp-content/uploads/2026/11/construction-details/outdoor-panel-installation.webp" class="c-responsive-img" width="1600" height="1200" loading="lazy" decoding="async" alt="Installing equipment in an outdoor electrical panel"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/electrical-panel-connections.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/electrical-panel-connections.webp" class="c-responsive-img" width="1200" height="1600" loading="lazy" decoding="async" alt="Wiring and electrical equipment inside a panel"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/control-panel-terminal-wiring.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/control-panel-terminal-wiring.webp" class="c-responsive-img" width="1200" height="1600" loading="lazy" decoding="async" alt="Wiring terminal blocks in a control panel"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/distribution-equipment-installation.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/distribution-equipment-installation.webp" class="c-responsive-img" width="1280" height="1600" loading="lazy" decoding="async" alt="Electrical distribution equipment during installation"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/distribution-panel-equipment.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/distribution-panel-equipment.webp" class="c-responsive-img" width="1600" height="1200" loading="lazy" decoding="async" alt="Electrical panel and distribution equipment on site"></a></div>
+            </div>
+            <p class="p-gallery-const-item-photo-note">Select a photograph to view it at full size.</p>
+            <div class="p-gallery-const-item-topic">
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Scope</p>
+                <p class="p-gallery-const-item-topic-content__name">Electrical panels and distribution equipment</p>
+              </div>
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Work shown</p>
+                <p class="p-gallery-const-item-topic-content__name">Equipment installation, wiring and electrical connections</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-gallery-const-item p-gallery-const-item--detail js-inview-fadeIn" data-cate="electrical" data-gallery-group="routes">
+            <h2 class="p-gallery-const-item-ttl">Conduits and cable trays</h2>
+            <p class="p-gallery-const-item-read">Electrical conduits, cable trays and junction boxes connect equipment throughout a building. These images show routes on rooftops, beneath ceilings and in technical areas.</p>
+            <div class="p-gallery-const-item-img js-slick-sub" data-defer-slider>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/outdoor-electrical-conduits.webp" target="_blank" rel="noopener noreferrer"><img src="../../wp-content/uploads/2026/11/construction-details/outdoor-electrical-conduits.webp" class="c-responsive-img" width="1200" height="1600" loading="lazy" decoding="async" alt="Outdoor electrical conduits leading to an equipment cabinet"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/overhead-cable-trays.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/overhead-cable-trays.webp" class="c-responsive-img" width="1600" height="1200" loading="lazy" decoding="async" alt="Cable trays and wiring beneath the ceiling structure"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/conduit-installation-work.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/conduit-installation-work.webp" class="c-responsive-img" width="1600" height="1200" loading="lazy" decoding="async" alt="Installing electrical conduits beneath a building ceiling"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/conduit-route-in-building.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/conduit-route-in-building.webp" class="c-responsive-img" width="1600" height="1200" loading="lazy" decoding="async" alt="Electrical conduit routes beneath a car park ceiling"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/junction-box-installation.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/junction-box-installation.webp" class="c-responsive-img" width="1200" height="1600" loading="lazy" decoding="async" alt="Installing junction boxes and electrical conduits"></a></div>
+            </div>
+            <p class="p-gallery-const-item-photo-note">Select a photograph to view it at full size.</p>
+            <div class="p-gallery-const-item-topic">
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Scope</p>
+                <p class="p-gallery-const-item-topic-content__name">Electrical wiring infrastructure</p>
+              </div>
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Work shown</p>
+                <p class="p-gallery-const-item-topic-content__name">Conduit, cable tray and junction box installation</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-gallery-const-item p-gallery-const-item--detail js-inview-fadeIn" data-cate="air-conditioning" data-gallery-group="refrigeration">
+            <h2 class="p-gallery-const-item-ttl">iERA refrigeration equipment – technical work</h2>
+            <p class="p-gallery-const-item-read">A closer look at technical work on the iERA system: using the controller, inspecting the refrigeration equipment and checking components inside the unit.</p>
+            <div class="p-gallery-const-item-img js-slick-sub" data-defer-slider>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/iera-refrigeration-equipment.webp" target="_blank" rel="noopener noreferrer"><img src="../../wp-content/uploads/2026/11/construction-details/iera-refrigeration-equipment.webp" class="c-responsive-img" width="1280" height="1600" loading="lazy" decoding="async" alt="Technicians working on iERA refrigeration equipment"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/iera-controller-inspection.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/iera-controller-inspection.webp" class="c-responsive-img" width="1280" height="1600" loading="lazy" decoding="async" alt="Checking the iERA equipment controller with a computer"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/iera-equipment-inspection.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/iera-equipment-inspection.webp" class="c-responsive-img" width="1280" height="1600" loading="lazy" decoding="async" alt="Inspecting components inside an iERA refrigeration unit"></a></div>
+            </div>
+            <p class="p-gallery-const-item-photo-note">Select a photograph to view it at full size.</p>
+            <div class="p-gallery-const-item-topic">
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Equipment</p>
+                <p class="p-gallery-const-item-topic-content__name">iERA freezing system</p>
+              </div>
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Work shown</p>
+                <p class="p-gallery-const-item-topic-content__name">Controller checks and refrigeration equipment inspection</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-gallery-const-item p-gallery-const-item--detail js-inview-fadeIn" data-cate="interior" data-gallery-group="lighting">
+            <h2 class="p-gallery-const-item-ttl">Lighting and interior spaces</h2>
+            <p class="p-gallery-const-item-read">Views of lighting in use: recessed ceiling lights and spotlights in an interior space, together with lighting at a building entrance.</p>
+            <div class="p-gallery-const-item-img js-slick-sub" data-defer-slider>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/interior-ceiling-lighting.webp" target="_blank" rel="noopener noreferrer"><img src="../../wp-content/uploads/2026/11/construction-details/interior-ceiling-lighting.webp" class="c-responsive-img" width="1600" height="1200" loading="lazy" decoding="async" alt="Recessed ceiling lights and spotlights in an interior space"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/entrance-lighting.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/entrance-lighting.webp" class="c-responsive-img" width="1600" height="828" loading="lazy" decoding="async" alt="Lighting at the entrance and landscaped front of a building"></a></div>
+            </div>
+            <p class="p-gallery-const-item-photo-note">Select a photograph to view it at full size.</p>
+            <div class="p-gallery-const-item-topic">
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Scope</p>
+                <p class="p-gallery-const-item-topic-content__name">Indoor and outdoor lighting</p>
+              </div>
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Details</p>
+                <p class="p-gallery-const-item-topic-content__name">Recessed lights, spotlights and entrance lighting</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-gallery-const-item p-gallery-const-item--detail p-gallery-const-item--document js-inview-fadeIn" data-cate="electrical" data-gallery-group="drawings" hidden>
+            <h2 class="p-gallery-const-item-ttl">Equipment layout drawings</h2>
+            <p class="p-gallery-const-item-read">Overall layouts show the positions of equipment groups and their connection routes. The drawings are displayed without cropping so their details remain visible.</p>
+            <div class="p-gallery-const-item-img js-slick-sub" data-defer-slider>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/equipment-layout-overview.webp" target="_blank" rel="noopener noreferrer"><img src="../../wp-content/uploads/2026/11/construction-details/equipment-layout-overview-preview.webp" class="c-responsive-img" width="1400" height="750" loading="lazy" decoding="async" alt="Overall equipment layout and connection routes"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/equipment-layout-and-routes.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/equipment-layout-and-routes-preview.webp" class="c-responsive-img" width="1400" height="703" loading="lazy" decoding="async" alt="Equipment, connection routes and structures in an industrial layout"></a></div>
+            </div>
+            <p class="p-gallery-const-item-photo-note">Select an image to view the complete drawing or read the certificate.</p>
+            <div class="p-gallery-const-item-topic">
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Material</p>
+                <p class="p-gallery-const-item-topic-content__name">Equipment layout drawings</p>
+              </div>
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Contents</p>
+                <p class="p-gallery-const-item-topic-content__name">Overall layout, equipment positions and connection routes</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-gallery-const-item p-gallery-const-item--detail p-gallery-const-item--document js-inview-fadeIn" data-cate="recognition" data-gallery-group="recognition">
+            <h2 class="p-gallery-const-item-ttl">Safety and quality recognition</h2>
+            <p class="p-gallery-const-item-read">Certificates recognising contributions to workplace safety and construction quality by KOBASHI and the personnel commended.</p>
+            <div class="p-gallery-const-item-img js-slick-sub" data-defer-slider>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/safety-recognition.webp" target="_blank" rel="noopener noreferrer"><img src="../../wp-content/uploads/2026/11/construction-details/safety-recognition-preview.webp" class="c-responsive-img" width="1400" height="933" loading="lazy" decoding="async" alt="Safety certificate presented to KOBASHI"></a></div>
+              <div class="p-gallery-const-item-img__in"><a href="../../wp-content/uploads/2026/11/construction-details/quality-recognition.webp" target="_blank" rel="noopener noreferrer"><img data-lazy="../../wp-content/uploads/2026/11/construction-details/quality-recognition-preview.webp" class="c-responsive-img" width="1400" height="933" loading="lazy" decoding="async" alt="Quality certificate presented to a member of KOBASHI personnel"></a></div>
+            </div>
+            <p class="p-gallery-const-item-photo-note">Select an image to view the complete drawing or read the certificate.</p>
+            <div class="p-gallery-const-item-topic">
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Recognition</p>
+                <p class="p-gallery-const-item-topic-content__name">Workplace safety and quality management</p>
+              </div>
+              <div class="p-gallery-const-item-topic-content">
+                <p class="p-gallery-const-item-topic-content__ttl">Presented by</p>
+                <p class="p-gallery-const-item-topic-content__name">西日本装建工業株式会社 / 高松建設株式会社</p>
+              </div>
+            </div>
+          </article>
+
         </div>
 
 
@@ -570,7 +743,7 @@ TEL: (+84) 0385-050-911</div>
 
 <script type="text/javascript" src="../../wp-content/themes/clearline/js/jquery-3.7.1.min.js?ver=3.7.1" id="jquery-js"></script>
 <script type="text/javascript" src="../../wp-content/themes/clearline/js/plugin/slick/slick.min.js?ver=1.7.1" id="custom-script-2-js"></script>
-<script type="text/javascript" src="../../wp-content/themes/clearline-child/js/common.js?ver=1.10.3" id="custom-script-4-js"></script>
+<script type="text/javascript" src="../../wp-content/themes/clearline-child/js/common.js?ver=1.10.4" id="custom-script-4-js"></script>
 <script type="module" src="../../wp-content/themes/clearline-child/js/gallery-tunnel.js?ver=1.3.0"></script>
 <script type="module" src="../../wp-content/themes/clearline-child/js/spotlight-hero.js?ver=1.0.0"></script>
 
@@ -590,9 +763,30 @@ TEL: (+84) 0385-050-911</div>
     var items    = document.querySelectorAll('.p-gallery-const-item');
     var emptyMsg = document.getElementById('gallery-empty');
 
+    var galleryToggle = document.querySelector('.p-gallery-toggle');
+    var menuBtns = document.querySelectorAll('.p-const-menu-content [data-target-cate]');
+
+    function setGalleryExpanded(expanded) {
+      galleryAnchor.hidden = !expanded;
+      galleryToggle.setAttribute('aria-expanded', String(expanded));
+      galleryToggle.querySelector('.p-gallery-toggle__text').textContent =
+        galleryToggle.getAttribute(expanded ? 'data-open-label' : 'data-closed-label');
+      menuBtns.forEach(function (btn) {
+        btn.setAttribute('aria-expanded', String(expanded));
+      });
+    }
+
+    function openGallery(cate) {
+      setGalleryExpanded(true);
+      applyFilter(cate || 'all');
+      window.requestAnimationFrame(function () {
+        scrollToGallery();
+      });
+    }
+
     function scrollToGallery() {
       if (galleryAnchor && galleryAnchor.scrollIntoView) {
-        galleryAnchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        galleryAnchor.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       }
     }
 
@@ -600,7 +794,7 @@ TEL: (+84) 0385-050-911</div>
       if (!cate) cate = 'all';
       var shown = 0;
       items.forEach(function (item) {
-        var match = (cate === 'all') || (item.getAttribute('data-cate') === cate);
+        var match = !item.hidden && ((cate === 'all') || (item.getAttribute('data-cate') === cate));
         item.style.display = match ? '' : 'none';
         if (match) shown++;
       });
@@ -609,6 +803,7 @@ TEL: (+84) 0385-050-911</div>
         else tab.classList.remove('slected');
       });
       if (emptyMsg) emptyMsg.style.display = (shown === 0) ? 'block' : 'none';
+      document.dispatchEvent(new Event('construction-gallery:refresh'));
     }
 
     tabs.forEach(function (tab) {
@@ -619,16 +814,23 @@ TEL: (+84) 0385-050-911</div>
       });
     });
 
-    var menuBtns = document.querySelectorAll('.p-const-menu-content [data-target-cate]');
     menuBtns.forEach(function (btn) {
       btn.addEventListener('click', function (e) {
         e.preventDefault();
-        applyFilter(btn.getAttribute('data-target-cate'));
-        scrollToGallery();
+        openGallery(btn.getAttribute('data-target-cate'));
       });
     });
 
+    galleryToggle.addEventListener('click', function () {
+      if (galleryAnchor.hidden) openGallery('all');
+      else setGalleryExpanded(false);
+    });
+
     applyFilter('all');
+    if (window.location.hash === '#gallery-contents') openGallery('all');
+    window.addEventListener('hashchange', function () {
+      if (window.location.hash === '#gallery-contents') openGallery('all');
+    });
   });
 })();
 </script>
