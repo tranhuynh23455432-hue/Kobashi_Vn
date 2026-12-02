@@ -1,0 +1,134 @@
+/* ==========================================================
+   OTHER page – Partner product catalogue (Machinex / Minh Khang)
+   ========================================================== */
+.p-partner{
+  --pt-bg:#231815;
+  --pt-card:#2c211d;
+  --pt-card-2:#352925;
+  --pt-line:rgba(255,255,255,.12);
+  --pt-line-strong:rgba(255,255,255,.22);
+  --pt-text:#fff;
+  --pt-muted:rgba(255,255,255,.72);
+  --pt-accent:#efea3a;
+  --pt-blue:#036eb8;
+  font-family:var(--font-body);
+  background-color:var(--pt-bg);
+  color:var(--pt-text);
+  border-bottom:1px #fff solid;
+}
+.p-partner *,.p-partner *::before,.p-partner *::after{box-sizing:border-box}
+.p-partner-wrap{padding:48px 0 56px}
+.p-partner-lead{max-width:760px;margin:0 auto 36px;text-align:center;color:var(--pt-muted);font-size:14px;line-height:1.8}
+
+/* ---------- Partner card ---------- */
+.p-partner-card{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr;
+  background:var(--pt-card);
+  border:1px solid var(--pt-line);
+  border-radius:14px;
+  overflow:hidden;
+  margin-bottom:28px;
+}
+.p-partner-card:last-of-type{margin-bottom:0}
+.p-partner-card::before{
+  content:"";position:absolute;left:0;top:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--pt-accent),rgba(239,234,58,0));
+}
+
+/* profile column */
+.p-partner-profile{padding:28px 22px;border-bottom:1px solid var(--pt-line);display:flex;flex-direction:column}
+.p-partner-head{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.p-partner-logo{
+  flex:0 0 108px;height:76px;border-radius:10px;background:#fff;
+  display:flex;align-items:center;justify-content:center;padding:8px;
+  text-decoration:none;transition:transform .25s ease, box-shadow .25s ease;
+}
+.p-partner-logo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.p-partner-logo:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.p-partner-eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--pt-accent);font-weight:700;margin-bottom:6px}
+.p-partner-name{font-size:18px;line-height:1.35;font-weight:800;color:#fff;margin:0}
+.p-partner-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.p-partner-tags li{font-size:11px;font-weight:600;line-height:1;padding:6px 10px;border-radius:999px;border:1px solid var(--pt-line-strong);color:var(--pt-muted)}
+.p-partner-desc{font-size:14px;line-height:1.8;color:var(--pt-muted);margin:0 0 20px}
+
+.p-partner-contact{list-style:none;margin:0 0 22px;padding:16px 0 0;border-top:1px dashed var(--pt-line);font-size:13px;line-height:1.6}
+.p-partner-contact li{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:4px 0;color:var(--pt-muted)}
+.p-partner-contact__k{color:rgba(255,255,255,.5);font-weight:600}
+.p-partner-contact a{color:#fff;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+.p-partner-contact a:hover{border-bottom-color:var(--pt-accent)}
+
+.p-partner-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.p-partner-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:700;text-decoration:none;line-height:1.2;
+  transition:background-color .25s, color .25s, border-color .25s, transform .25s;
+  flex:1 1 auto;
+}
+.p-partner-btn--primary{background:var(--pt-accent);color:#231815;border:1px solid var(--pt-accent)}
+.p-partner-btn--primary:hover{background:#fff;border-color:#fff;color:#231815}
+.p-partner-btn--ghost{background:transparent;color:#fff;border:1px solid var(--pt-line-strong)}
+.p-partner-btn--ghost:hover{border-color:var(--pt-accent);color:var(--pt-accent)}
+.p-partner-ext{width:12px;height:12px;flex:0 0 12px}
+
+/* catalogue column */
+.p-partner-catalog{padding:24px 22px 26px;background:var(--pt-card-2)}
+.p-partner-catalog__label{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--pt-muted);margin:0 0 14px}
+.p-partner-catalog__label::after{content:"";flex:1;height:1px;background:var(--pt-line)}
+.p-partner-cats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
+
+.p-partner-cat{
+  position:relative;display:flex;align-items:flex-start;gap:14px;height:100%;
+  padding:16px 44px 16px 16px;border-radius:10px;
+  background:rgba(255,255,255,.03);border:1px solid var(--pt-line);
+  color:#fff;text-decoration:none;
+  transition:border-color .25s, background-color .25s, transform .25s;
+}
+.p-partner-cat:hover,.p-partner-cat:focus-visible{border-color:var(--pt-accent);background:rgba(239,234,58,.07);transform:translateY(-2px)}
+.p-partner-cat:focus-visible,.p-partner-btn:focus-visible,.p-partner-logo:focus-visible{outline:2px solid var(--pt-accent);outline-offset:2px}
+.p-partner-cat__no{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--pt-accent);letter-spacing:.06em;padding-top:3px;min-width:22px}
+.p-partner-cat__body{display:block}
+.p-partner-cat__ttl{display:block;font-size:15px;font-weight:700;line-height:1.45;margin-bottom:4px}
+.p-partner-cat__txt{display:block;font-size:12.5px;line-height:1.65;color:var(--pt-muted)}
+.p-partner-cat__arrow{
+  position:absolute;right:14px;top:16px;width:22px;height:22px;border-radius:50%;
+  border:1px solid var(--pt-line-strong);display:flex;align-items:center;justify-content:center;
+  color:var(--pt-muted);transition:all .25s;
+}
+.p-partner-cat__arrow svg{width:10px;height:10px}
+.p-partner-cat:hover .p-partner-cat__arrow{background:var(--pt-accent);border-color:var(--pt-accent);color:#231815}
+
+/* featured (KOBASHI-related) item */
+.p-partner-cat--feature{background:linear-gradient(135deg,rgba(3,110,184,.28),rgba(3,110,184,.08));border-color:rgba(3,110,184,.7)}
+.p-partner-cat--feature .p-partner-cat__no{color:#8fd0ff}
+.p-partner-cat__badge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:4px;background:var(--pt-blue);color:#fff;margin-bottom:6px}
+
+.p-partner-note{margin:26px auto 0;max-width:760px;text-align:center;font-size:12px;line-height:1.7;color:rgba(255,255,255,.55)}
+
+@media (min-width:768px){
+  .p-partner-wrap{padding:72px 0 80px}
+  .p-partner-lead{font-size:16px;margin-bottom:48px}
+  .p-partner-profile{padding:34px 30px}
+  .p-partner-catalog{padding:34px 30px}
+  .p-partner-cats{grid-template-columns:1fr 1fr;gap:12px}
+  .p-partner-cat--wide{grid-column:1 / -1}
+  .p-partner-name{font-size:20px}
+  .p-partner-logo{flex-basis:124px;height:84px}
+  .p-partner-btn{flex:0 1 auto}
+}
+@media (min-width:992px){
+  .p-partner-card{grid-template-columns:minmax(300px,36%) 1fr}
+  .p-partner-profile{border-bottom:0;border-right:1px solid var(--pt-line)}
+  .p-partner-actions{flex-direction:column}
+  .p-partner-btn{width:100%}
+}
+@media (min-width:1200px){
+  .p-partner-profile{padding:40px 36px}
+  .p-partner-catalog{padding:40px 36px}
+}
+@media (prefers-reduced-motion:reduce){
+  .p-partner-cat,.p-partner-btn,.p-partner-logo{transition:none}
+  .p-partner-cat:hover,.p-partner-logo:hover{transform:none}
+}
